@@ -44,14 +44,12 @@ export async function GET(
     return NextResponse.json({ error: "No member found with that phone number" }, { status: 404 });
   }
 
-  // Get chama info
   const { data: chama } = await supabase
     .from("chamas")
     .select("name, contribution_amount, meeting_day, meeting_frequency")
     .eq("id", chamaId)
     .single();
 
-  // Get contributions
   const { data: contributions } = await supabase
     .from("contributions")
     .select("month_year, amount_due, amount_paid, paid_at")
@@ -79,7 +77,6 @@ export async function GET(
     return { monthYear: monthName, amountDue, amountPaid, status, paidAt: c.paid_at };
   });
 
-  // Get loans
   const { data: loans } = await supabase
     .from("loans")
     .select("id, amount, interest_rate, status, disbursed_at, due_date")
@@ -117,7 +114,6 @@ export async function GET(
     };
   });
 
-  // Get upcoming meetings
   const { data: meetings } = await supabase
     .from("meetings")
     .select("id, date, venue, agenda")
@@ -133,7 +129,6 @@ export async function GET(
     agenda: m.agenda,
   }));
 
-  // Get fines
   const { data: fines } = await supabase
     .from("fines")
     .select("reason, amount, paid, issued_at")

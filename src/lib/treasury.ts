@@ -163,4 +163,3 @@ export async function getMemberEquity(
 
   return (memberUnits / totalUnits) * treasury.balance;
 }
-

@@ -140,7 +140,6 @@ export default async function JoinPage({
     );
   }
 
-  // Add the user as a member and mark invitation accepted
   const { error: joinError } = await supabase.from("chama_members").insert({
     chama_id: invitation.chama_id,
     user_id: user.id,

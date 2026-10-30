@@ -98,7 +98,6 @@ export function createProposal(params: {
     throw new Error("Proposal must have at least one authorized signer");
   }
 
-  // Validate policy
   if (params.policy.type === "m_of_n") {
     const req = params.policy.requiredCount || 2;
     if (req <= 0 || req > params.authorizedSigners.length) {

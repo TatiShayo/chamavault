@@ -69,7 +69,6 @@ export default function Home() {
   // Toast Notification State
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
 
-  // Load state on mount
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- client-only hydration of mock store
     setDb(getDbState());
@@ -188,7 +187,6 @@ export default function Home() {
     if (!db) return [];
     const activities: { id: string; type: string; desc: string; date: string; amount?: number }[] = [];
 
-    // Add contributions
     db.contributions.filter(c => c.chama_id === currentChamaId && c.status === 'paid').forEach(c => {
       const m = db.members.find(mem => mem.id === c.member_id);
       const isDividend = c.remarks?.includes('Dividend');
@@ -203,7 +201,6 @@ export default function Home() {
       });
     });
 
-    // Add approved loans
     db.loans.filter(l => l.chama_id === currentChamaId).forEach(l => {
       const m = db.members.find(mem => mem.id === l.member_id);
       activities.push({
@@ -215,7 +212,6 @@ export default function Home() {
       });
     });
 
-    // Add repayments
     db.repayments.forEach(r => {
       const l = db.loans.find(loan => loan.id === r.loan_id);
       if (l && l.chama_id === currentChamaId) {
@@ -230,7 +226,6 @@ export default function Home() {
       }
     });
 
-    // Add fines paid
     db.fines.filter(f => f.chama_id === currentChamaId && f.status === 'paid').forEach(f => {
       const m = db.members.find(mem => mem.id === f.member_id);
       activities.push({
@@ -242,7 +237,6 @@ export default function Home() {
       });
     });
 
-    // Add expenses
     db.expenses.filter(e => e.chama_id === currentChamaId).forEach(e => {
       activities.push({
         id: `act-expense-${e.id}`,
@@ -651,7 +645,7 @@ export default function Home() {
   // Distribute Dividends and log to contributions
   const handleDistributeDividends = () => {
     if (!db || calculatedDividends.length === 0) return;
-    
+
     if (currentUserRole !== 'Treasurer' && currentUserRole !== 'Chairperson') {
       showToast('Only Chairperson or Treasurer can distribute dividends', 'error');
       return;
@@ -718,7 +712,6 @@ export default function Home() {
     e.currentTarget.reset();
   };
 
-  // Save Attendance & Minutes (Secretary)
   const handleSaveAttendance = (meetingId: string) => {
     if (!db) return;
     const baseAttendance = db.attendance.filter(a => a.meeting_id !== meetingId);
@@ -842,7 +835,6 @@ export default function Home() {
     printWindow.document.close();
   };
 
-  // Create Resolution Vote
   const handleCreateResolution = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!db) return;
@@ -1081,7 +1073,7 @@ export default function Home() {
               </div>
               <span className="text-xl font-bold tracking-tight text-white">Chama<span className="text-[#f59e0b]">Vault</span></span>
             </div>
-            
+
             <div className="flex items-center space-x-4">
               {/* Language Switcher */}
               <button 
@@ -1355,7 +1347,7 @@ export default function Home() {
                   <p className="text-xs text-gray-500 mt-2">AMOUNT DUE</p>
                   <p className="font-extrabold text-[#f59e0b] text-2xl">{formatKes(stkAmount)}</p>
                 </div>
-                
+
                 <div>
                   <label className="block text-xs text-gray-400 mb-1">Enter 4-Digit M-Pesa Sandbox PIN</label>
                   <input 
@@ -1403,7 +1395,7 @@ export default function Home() {
               <span className="font-bold text-white">Chama Operating Voucher</span>
               <button onClick={() => setActiveReceipt(null)} className="text-gray-400 hover:text-white"><X className="w-5 h-5" /></button>
             </div>
-            
+
             <div className="p-6 space-y-6 text-sm text-gray-300">
               {/* Receipt Layout */}
               <div className="border border-[#2a2510] rounded-xl p-5 bg-[#0a0900] space-y-4">
@@ -1545,7 +1537,7 @@ export default function Home() {
 
       {/* Main Workspace layout */}
       <div className="max-w-7xl mx-auto w-full flex flex-col lg:flex-row flex-1 px-4 lg:px-8 py-6 gap-6">
-        
+
         {/* Navigation Sidebar (Desktop) */}
         <aside className="hidden lg:block w-64 shrink-0">
           <nav className="space-y-1">
@@ -1626,7 +1618,7 @@ export default function Home() {
 
         {/* Main Content Workspace Panel */}
         <main className="flex-1 bg-[#14120a]/80 border border-[#2a2510] rounded-3xl p-6 lg:p-8 min-h-[500px] shadow-xl">
-          
+
           {/* TAB 1: DASHBOARD OVERVIEW */}
           {currentTab === 'dashboard' && (
             <div className="space-y-8">
@@ -1721,12 +1713,12 @@ export default function Home() {
 
               {/* Middle Section: Quick Actions & Recent Activity */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                
+
                 {/* Left: Quick Actions */}
                 <div className="lg:col-span-1 bg-[#14120a] border border-[#2a2510] p-6 rounded-2xl space-y-4">
                   <h3 className="font-bold text-white text-base border-b border-[#2a2510] pb-2">{t.quickActions}</h3>
                   <div className="grid grid-cols-1 gap-2 pt-2">
-                    
+
                     {/* Treasurer actions */}
                     {currentUserRole === 'Treasurer' && (
                       <>
@@ -1801,7 +1793,7 @@ export default function Home() {
                 {/* Right: Recent Activity */}
                 <div className="lg:col-span-2 bg-[#14120a] border border-[#2a2510] p-6 rounded-2xl space-y-4">
                   <h3 className="font-bold text-white text-base border-b border-[#2a2510] pb-2">{t.recentTransactions}</h3>
-                  
+
                   <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
                     {recentActivities.length === 0 ? (
                       <p className="text-gray-500 text-sm py-4">{t.noTransactions}</p>
@@ -1869,7 +1861,7 @@ export default function Home() {
                             <span className="block text-[10px] text-gray-500 font-normal">{member.role}</span>
                           </div>
                         </td>
-                        
+
                         {['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06'].map(month => {
                           const contr = db.contributions.find(c => c.member_id === member.id && c.contribution_date === month && c.chama_id === currentChamaId);
                           const status = contr ? contr.status : 'pending';
@@ -1919,7 +1911,7 @@ export default function Home() {
 
               {/* Action Forms */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4">
-                
+
                 {/* 1. M-Pesa Sandbox (STK Simulation) */}
                 <div className="bg-[#14120a] border border-[#2a2510] p-6 rounded-2xl space-y-4">
                   <h3 className="font-bold text-white text-base border-b border-[#2a2510] pb-2 flex items-center space-x-2 text-[#f59e0b]">
@@ -1928,7 +1920,7 @@ export default function Home() {
                   </h3>
                   <div className="space-y-3 text-xs text-gray-400">
                     <p>Trigger a mock M-Pesa STK push. Enter details to simulate a real payment on the network.</p>
-                    
+
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <label className="block text-gray-400 mb-1">Select Member</label>
@@ -2001,7 +1993,7 @@ export default function Home() {
                     <PlusCircle className="w-4 h-4 text-[#f59e0b]" />
                     <span>{t.recordContribution}</span>
                   </h3>
-                  
+
                   {currentUserRole !== 'Treasurer' ? (
                     <div className="flex flex-col items-center justify-center py-8 text-center text-gray-500 bg-[#0a0900] border border-[#2a2510] rounded-xl">
                       <ShieldAlert className="w-8 h-8 text-amber-500 mb-2" />
@@ -2085,7 +2077,7 @@ export default function Home() {
                   </div>
                   <p className="text-xs text-gray-500">{t.multiplierNotice}</p>
                 </div>
-                
+
                 <div className="p-3 bg-[#0a0900] border border-[#2a2510] rounded-xl max-w-sm">
                   <div className="flex items-center space-x-2 text-xs">
                     <UserCheck className="w-4 h-4 text-[#f59e0b]" />
@@ -2097,14 +2089,14 @@ export default function Home() {
 
               {/* Sub grid */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                
+
                 {/* Apply Loan Form */}
                 <div className="bg-[#14120a] border border-[#2a2510] p-6 rounded-2xl space-y-4">
                   <h3 className="font-bold text-white text-base border-b border-[#2a2510] pb-2 flex items-center space-x-2">
                     <PlusCircle className="w-4 h-4 text-[#f59e0b]" />
                     <span>{t.loanApplication}</span>
                   </h3>
-                  
+
                   <form onSubmit={handleApplyLoan} className="space-y-3 text-xs">
                     <div>
                       <label className="block text-gray-400 mb-1">{t.requestedAmount}*</label>
@@ -2116,7 +2108,7 @@ export default function Home() {
                         className="w-full bg-[#0a0900] border border-[#2a2510] rounded-xl p-2.5 text-white text-xs font-bold" 
                       />
                     </div>
-                    
+
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <label className="block text-gray-400 mb-1">{t.termMonths}*</label>
@@ -2152,7 +2144,7 @@ export default function Home() {
                     <HandCoins className="w-4 h-4 text-[#f59e0b]" />
                     <span>{t.repayLoanTitle}</span>
                   </h3>
-                  
+
                   <form onSubmit={handleLoanRepayment} className="space-y-3 text-xs">
                     <div>
                       <label className="block text-gray-400 mb-1">Select Active Loan*</label>
@@ -2218,7 +2210,7 @@ export default function Home() {
                             <p className="text-gray-400">Requested: <strong className="text-[#f59e0b]">{formatKes(loan.amount)}</strong> | Term: <strong>{loan.term_months} Months</strong></p>
                             <p className="text-gray-500">Borrower Accumulated Savings: {formatKes(savings)} (Limit: {formatKes(savings * 3)})</p>
                           </div>
-                          
+
                           <div className="flex items-center space-x-2 shrink-0">
                             {currentUserRole === 'Chairperson' ? (
                               <>
@@ -2249,7 +2241,7 @@ export default function Home() {
               {/* Active Loans List */}
               <div className="bg-[#14120a] border border-[#2a2510] p-6 rounded-2xl space-y-4">
                 <h3 className="font-bold text-white text-base border-b border-[#2a2510] pb-2">{t.activeLoansTitle}</h3>
-                
+
                 {db.loans.filter(l => l.chama_id === currentChamaId && (l.status === 'active' || l.status === 'fully_paid')).length === 0 ? (
                   <p className="text-gray-500 text-xs py-4">{t.noData}</p>
                 ) : (
@@ -2375,14 +2367,14 @@ export default function Home() {
 
               {/* Fines Section */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                
+
                 {/* Issue Fine Form */}
                 <div className="lg:col-span-1 bg-[#14120a] border border-[#2a2510] p-6 rounded-2xl space-y-4">
                   <h3 className="font-bold text-white text-base border-b border-[#2a2510] pb-2 flex items-center space-x-2">
                     <AlertTriangle className="w-4 h-4 text-[#f59e0b]" />
                     <span>{t.issueFine}</span>
                   </h3>
-                  
+
                   {currentUserRole !== 'Treasurer' ? (
                     <div className="flex flex-col items-center justify-center py-8 text-center text-gray-500 bg-[#0a0900] border border-[#2a2510] rounded-xl">
                       <ShieldAlert className="w-8 h-8 text-amber-500 mb-2" />
@@ -2445,7 +2437,7 @@ export default function Home() {
                               <p className="text-gray-400">{fine.reason}</p>
                               <p className="text-gray-500">Issued: {fine.issue_date} {fine.paid_date && `| Paid: ${fine.paid_date}`}</p>
                             </div>
-                            
+
                             <div className="flex items-center space-x-3 justify-between sm:justify-end shrink-0">
                               <span className="text-base font-extrabold text-[#f59e0b]">{formatKes(fine.amount)}</span>
                               {fine.status === 'pending' && (fine.member_id === currentMemberId || currentUserRole === 'Treasurer') && (
@@ -2468,14 +2460,14 @@ export default function Home() {
 
               {/* Operating Expense Tracker Section */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                
+
                 {/* Record Expense Form */}
                 <div className="lg:col-span-1 bg-[#14120a] border border-[#2a2510] p-6 rounded-2xl space-y-4">
                   <h3 className="font-bold text-white text-base border-b border-[#2a2510] pb-2 flex items-center space-x-2">
                     <Receipt className="w-4 h-4 text-[#f59e0b]" />
                     <span>{t.recordExpense}</span>
                   </h3>
-                  
+
                   {currentUserRole !== 'Treasurer' ? (
                     <div className="flex flex-col items-center justify-center py-8 text-center text-gray-500 bg-[#0a0900] border border-[#2a2510] rounded-xl">
                       <ShieldAlert className="w-8 h-8 text-amber-500 mb-2" />
@@ -2538,7 +2530,7 @@ export default function Home() {
                             <p className="font-bold text-white text-sm mt-1">{expense.description}</p>
                             <p className="text-gray-500">Date: {expense.date}</p>
                           </div>
-                          
+
                           <div className="flex items-center space-x-3 shrink-0">
                             <span className="text-base font-extrabold text-[#f59e0b]">{formatKes(expense.amount)}</span>
                             <button 
@@ -2569,14 +2561,14 @@ export default function Home() {
 
               {/* Grid 1: Meet Planner */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                
+
                 {/* Schedule Meeting Form */}
                 <div className="lg:col-span-1 bg-[#14120a] border border-[#2a2510] p-6 rounded-2xl space-y-4">
                   <h3 className="font-bold text-white text-base border-b border-[#2a2510] pb-2 flex items-center space-x-2">
                     <Calendar className="w-4 h-4 text-[#f59e0b]" />
                     <span>{t.scheduleMeeting}</span>
                   </h3>
-                  
+
                   {currentUserRole !== 'Secretary' ? (
                     <div className="flex flex-col items-center justify-center py-8 text-center text-gray-500 bg-[#0a0900] border border-[#2a2510] rounded-xl">
                       <ShieldAlert className="w-8 h-8 text-amber-500 mb-2" />
@@ -2645,12 +2637,12 @@ export default function Home() {
                             </div>
                           ) : (
                             <div className="space-y-4 text-xs">
-                              
+
                               {/* Attendance toggle list */}
                               {currentUserRole === 'Secretary' && (
                                 <div className="space-y-2 border-t border-[#2a2510] pt-2">
                                   <p className="text-xs font-bold text-[#f59e0b]">{t.attendanceChecklist}</p>
-                                  
+
                                   {/* Inline Attendance List */}
                                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-[#14120a] p-3 rounded-lg border border-[#2a2510]">
                                     {chamaMembers.map(m => {
@@ -2677,7 +2669,7 @@ export default function Home() {
                                       );
                                     })}
                                   </div>
-                                  
+
                                   <button 
                                     onClick={() => handleSaveAttendance(meeting.id)}
                                     className="bg-[#2a2510] hover:bg-[#f59e0b] hover:text-black border border-[#2a2510] text-[#f59e0b] font-bold px-3 py-1.5 rounded-lg text-[10px] transition"
@@ -2727,14 +2719,14 @@ export default function Home() {
 
               {/* Voting Resolutions Grid */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                
+
                 {/* Create Resolution Form */}
                 <div className="lg:col-span-1 bg-[#14120a] border border-[#2a2510] p-6 rounded-2xl space-y-4">
                   <h3 className="font-bold text-white text-base border-b border-[#2a2510] pb-2 flex items-center space-x-2">
                     <VoteIcon className="w-4 h-4 text-[#f59e0b]" />
                     <span>{t.createResolution}</span>
                   </h3>
-                  
+
                   {currentUserRole !== 'Chairperson' && currentUserRole !== 'Secretary' ? (
                     <div className="flex flex-col items-center justify-center py-8 text-center text-gray-500 bg-[#0a0900] border border-[#2a2510] rounded-xl">
                       <ShieldAlert className="w-8 h-8 text-amber-500 mb-2" />
@@ -2767,7 +2759,7 @@ export default function Home() {
                 {/* Resolution Vote Board */}
                 <div className="lg:col-span-2 bg-[#14120a] border border-[#2a2510] p-6 rounded-2xl space-y-4">
                   <h3 className="font-bold text-white text-base border-b border-[#2a2510] pb-2">{t.votingTitle}</h3>
-                  
+
                   {db.votes.filter(v => v.chama_id === currentChamaId).length === 0 ? (
                     <p className="text-gray-500 text-xs py-4">{t.noData}</p>
                   ) : (
@@ -2778,9 +2770,8 @@ export default function Home() {
                         const noCount = records.filter(r => r.choice === 'no').length;
                         const abstainCount = records.filter(r => r.choice === 'abstain').length;
 
-                        // Check if simulated user has voted
                         const userVoteRecord = records.find(r => r.member_id === currentMemberId);
-                        
+
                         const totalVotes = yesCount + noCount + abstainCount;
                         const yesPct = totalVotes > 0 ? (yesCount / totalVotes) * 100 : 0;
                         const noPct = totalVotes > 0 ? (noCount / totalVotes) * 100 : 0;
@@ -2792,7 +2783,7 @@ export default function Home() {
                               <h4 className="font-bold text-white text-sm">{vote.title}</h4>
                               <span className="text-[10px] text-gray-500">Deadline: {new Date(vote.end_date).toLocaleDateString()}</span>
                             </div>
-                            
+
                             <p className="text-xs text-gray-400 leading-relaxed">{vote.description}</p>
 
                             {/* Votes Counts & Percentages */}
@@ -2865,14 +2856,14 @@ export default function Home() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                
+
                 {/* WhatsApp message builder */}
                 <div className="bg-[#14120a] border border-[#2a2510] p-6 rounded-2xl space-y-4">
                   <h3 className="font-bold text-white text-base border-b border-[#2a2510] pb-2 flex items-center space-x-2 text-[#f59e0b]">
                     <Phone className="w-4.5 h-4.5" />
                     <span>{t.whatsappTitle}</span>
                   </h3>
-                  
+
                   <p className="text-xs text-gray-400">{t.whatsappDesc}</p>
 
                   <div className="space-y-3 text-xs">
@@ -2926,7 +2917,7 @@ export default function Home() {
                     <Mail className="w-4.5 h-4.5 text-[#f59e0b]" />
                     <span>{t.emailTitle}</span>
                   </h3>
-                  
+
                   <p className="text-xs text-gray-400">{t.emailDesc}</p>
 
                   <form onSubmit={handleSendEmail} className="space-y-3 text-xs">
@@ -2998,7 +2989,7 @@ export default function Home() {
               </div>
 
               <form onSubmit={handleCreateChama} className="space-y-6 bg-[#14120a] border border-[#2a2510] p-6 rounded-2xl">
-                
+
                 {/* Step 1 */}
                 <div className="space-y-3">
                   <h3 className="font-bold text-[#f59e0b] text-sm border-b border-[#2a2510] pb-1.5">{t.step1}</h3>

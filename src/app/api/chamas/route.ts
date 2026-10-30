@@ -21,7 +21,6 @@ export async function POST(request: Request) {
     );
   }
 
-  // Create the chama
   const { data: chama, error: chamaError } = await supabase
     .from("chamas")
     .insert({
@@ -40,7 +39,6 @@ export async function POST(request: Request) {
     { console.error("[api] server error:", chamaError); return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 }); }
   }
 
-  // Add creator as chairperson
   const { error: memberError } = await supabase.from("chama_members").insert({
     chama_id: chama.id,
     user_id: user.id,

@@ -51,7 +51,6 @@ export async function PATCH(
     );
   }
 
-  // Fetch target member
   const { data: target } = await supabase
     .from("chama_members")
     .select("id, role")

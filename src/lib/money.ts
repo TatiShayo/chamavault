@@ -68,7 +68,6 @@ export function sumCents(amounts: Array<number | string>): number {
 }
 
 // ── Loans ──────────────────────────────────────────────────────────────────
-//
 // CANONICAL loan interest formula: flat interest on principal for the life of
 // the loan. `interest = principal * (rate% / 100)`. This matches how Kenyan
 // chamas quote loans ("10% flat") and how every UI/report in this app already
@@ -308,17 +307,14 @@ export function applyPaymentWaterfall(
   const interestDue = toCents(obligations.interestKes);
   const principalDue = toCents(obligations.principalKes);
 
-  // 1. Settle penalties
   const paidPenaltiesCents = Math.min(availableCents, penaltiesDue);
   availableCents -= paidPenaltiesCents;
   const remainingPenaltiesCents = penaltiesDue - paidPenaltiesCents;
 
-  // 2. Settle interest
   const paidInterestCents = Math.min(availableCents, interestDue);
   availableCents -= paidInterestCents;
   const remainingInterestCents = interestDue - paidInterestCents;
 
-  // 3. Settle principal
   const paidPrincipalCents = Math.min(availableCents, principalDue);
   availableCents -= paidPrincipalCents;
   const remainingPrincipalCents = principalDue - paidPrincipalCents;

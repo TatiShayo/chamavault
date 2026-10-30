@@ -77,14 +77,12 @@ export default async function CompliancePage({
     );
   }
 
-  // Fetch board members count
   const { count: boardCount } = await supabase
     .from("board_members")
     .select("*", { count: "exact", head: true })
     .eq("chama_id", chamaId)
     .eq("status", "active");
 
-  // Fetch latest annual return
   const { data: annualReturns } = await supabase
     .from("annual_returns")
     .select("filed_date")
@@ -93,7 +91,7 @@ export default async function CompliancePage({
     .limit(1);
 
   const isSacco = chama.compliance_type === "sacco";
-  
+
   const complianceItems: ComplianceItem[] = [
     {
       name: "Board Composition",
@@ -189,7 +187,7 @@ export default async function CompliancePage({
                 </div>
               </div>
             )}
-            
+
             {complianceItems.map((item) => (
               <ComplianceChecklistItem key={item.name} item={item} />
             ))}

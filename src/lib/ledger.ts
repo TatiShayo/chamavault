@@ -170,7 +170,6 @@ export function postJournalEntry(
     throw new Error("Journal entry cannot have zero total value");
   }
 
-  // Update account balances
   const updatedAccounts = { ...ledger.accounts };
   for (const line of resolvedLines) {
     const acct = updatedAccounts[line.accountId];

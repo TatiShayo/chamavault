@@ -144,7 +144,6 @@ export function activateRoscaCycle(
   const contributionPerShareCents = toCents(state.config.contributionPerShareKes);
   const targetPotCents = contributionPerShareCents * totalShares;
 
-  // Determine payout assignment
   const orderedMembers = [...state.members];
   if (payoutOrderMemberIds && payoutOrderMemberIds.length === orderedMembers.length) {
     orderedMembers.sort(
@@ -167,7 +166,6 @@ export function activateRoscaCycle(
     }
   }
 
-  // Update member payout rounds
   const updatedMembers = state.members.map((m) => {
     const assignedIndex = roundAssignments.indexOf(m.id);
     return {
@@ -305,7 +303,6 @@ export function recordRoscaContribution(
   const updatedRounds = [...state.rounds];
   updatedRounds[roundIndex] = updatedRound;
 
-  // Update member totals
   const updatedMembers = state.members.map((m) =>
     m.id === memberId
       ? { ...m, totalContributedCents: m.totalContributedCents + amountCents }
@@ -400,7 +397,6 @@ export function disburseRoscaPot(
   const updatedRounds = [...state.rounds];
   updatedRounds[roundIndex] = updatedRound;
 
-  // Check if this was the final round
   const isFinalRound = roundNumber === state.rounds.length;
   const nextStatus: RoscaCycleStatus = isFinalRound ? "completed" : "payout_disbursed";
 
@@ -528,7 +524,6 @@ export function auditRoscaInvariants(state: RoscaCycleState): {
 } {
   const errors: string[] = [];
 
-  // 1. Member contributions sum must equal sum of round contributions
   const memberSum = state.members.reduce(
     (acc, m) => acc + m.totalContributedCents,
     0
@@ -556,7 +551,6 @@ export function auditRoscaInvariants(state: RoscaCycleState): {
     );
   }
 
-  // 2. If cycle is completed, every round must be completed and pot conserved
   if (state.status === "completed") {
     const incompleteRounds = state.rounds.filter((r) => !r.isCompleted);
     if (incompleteRounds.length > 0) {

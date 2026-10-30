@@ -88,16 +88,12 @@ describe("Double-Entry & Auditable Contribution Ledger", () => {
     it("processes complete Chama lifecycle: contribution -> loan -> repayment -> expense", () => {
       let ledger = createChamaLedger("chama-1");
 
-      // 1. Member contributes KES 20,000
       ledger = recordContributionTransaction(ledger, "tx-1", "MPESA-C-01", "m1", 20000);
 
-      // 2. Chama disburses KES 10,000 loan to member
       ledger = recordLoanDisbursementTransaction(ledger, "tx-2", "LOAN-D-01", "l-1", 10000);
 
-      // 3. Member repays KES 11,000 (10,000 principal + 1,000 interest)
       ledger = recordLoanRepaymentTransaction(ledger, "tx-3", "LOAN-R-01", "l-1", 10000, 1000);
 
-      // 4. Chama pays KES 2,000 meeting refreshments expense
       ledger = recordExpenseTransaction(
         ledger,
         "tx-4",
@@ -157,7 +153,6 @@ describe("Double-Entry & Auditable Contribution Ledger", () => {
       ledger = recordContributionTransaction(ledger, "tx-2", "C-02", "m2", 5000);
       ledger = recordContributionTransaction(ledger, "tx-3", "C-03", "m3", 5000);
 
-      // Remove tx-2 from middle
       ledger.journalEntries.splice(1, 1);
 
       const audit = verifyLedgerAuditChain(ledger);

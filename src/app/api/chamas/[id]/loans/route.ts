@@ -129,7 +129,6 @@ export async function POST(
 
   const body = await request.json();
 
-  // Validate the payload. Previously every field arrived unvalidated, so
   // `Number("abc")` produced NaN, `Number(null)` produced 0 (which slipped past
   // a `<= 0` check only by accident), and a negative interest_rate was stored.
   const parsed = loanCreateSchema.safeParse(body);

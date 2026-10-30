@@ -118,7 +118,6 @@ export async function POST(
   }
   const { memberId, monthYear, amount, paymentMethod } = parsed.data;
 
-  // Get chama contribution amount for this member
   const { data: chama } = await supabase
     .from("chamas")
     .select("contribution_amount")
@@ -185,7 +184,6 @@ export async function POST(
     });
   }
 
-  // Create new contribution record
   const { data: created, error } = await supabase
     .from("contributions")
     .insert({

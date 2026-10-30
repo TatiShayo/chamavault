@@ -45,7 +45,6 @@ export async function GET(
     targetMemberId = memberId;
   }
 
-  // Get chama info
   const { data: chama } = await supabase
     .from("chamas")
     .select("name, contribution_amount")
@@ -56,7 +55,6 @@ export async function GET(
     return NextResponse.json({ error: "Chama not found" }, { status: 404 });
   }
 
-  // Get member info
   const { data: member } = await supabase
     .from("chama_members")
     .select("id, full_name, user_id")
@@ -68,7 +66,6 @@ export async function GET(
     return NextResponse.json({ error: "Member not found" }, { status: 404 });
   }
 
-  // Get contributions
   const { data: contributions } = await supabase
     .from("contributions")
     .select("month_year, amount_due, amount_paid, paid_at")
@@ -105,7 +102,6 @@ export async function GET(
   const totalPaid = contributionRows.reduce((sum, c) => sum + c.amountPaid, 0);
   const totalDue = contributionRows.reduce((sum, c) => sum + c.amountDue, 0);
 
-  // Get loans
   const { data: loans } = await supabase
     .from("loans")
     .select("id, amount, interest_rate, status")
@@ -140,7 +136,6 @@ export async function GET(
 
   const totalLoanOutstanding = loanRows.reduce((sum, l) => sum + l.outstanding, 0);
 
-  // Get fines
   const { data: fines } = await supabase
     .from("fines")
     .select("reason, amount, paid")
@@ -158,7 +153,6 @@ export async function GET(
     .filter((f) => !f.paid)
     .reduce((sum, f) => sum + f.amount, 0);
 
-  // Get treasurer name
   const { data: treasurer } = await supabase
     .from("chama_members")
     .select("full_name")
@@ -166,7 +160,6 @@ export async function GET(
     .eq("role", "treasurer")
     .single();
 
-  // Get member equity
   const totalEquity = await getMemberEquity(chamaId, targetMemberId);
 
   const statementData = {

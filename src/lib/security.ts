@@ -186,7 +186,6 @@ export function sanitizeFinancialAmount(
     return { isValid: false, amount: 0, error: `Amount exceeds maximum limit of ${maxLimit}` };
   }
 
-  // Ensure at most 2 decimal places in financial operations (standard cent precision)
   const rounded = Math.round(num * 100) / 100;
   return { isValid: true, amount: rounded };
 }

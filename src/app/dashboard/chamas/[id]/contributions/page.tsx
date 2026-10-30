@@ -42,14 +42,12 @@ export default async function ContributionsPage({
 
   if (!membership) redirect("/dashboard");
 
-  // Get all members
   const { data: members } = await supabase
     .from("chama_members")
     .select("id, full_name")
     .eq("chama_id", chamaId)
     .order("joined_at", { ascending: true });
 
-  // Get all contributions
   const { data: contributions } = await supabase
     .from("contributions")
     .select("id, member_id, month_year, amount_due, amount_paid, paid_at, payment_method")

@@ -57,7 +57,6 @@ export async function POST(
     { console.error("[api] server error:", error); return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 }); }
   }
 
-  // Check if chama exists and get its name for the response
   const { data: chama } = await supabase
     .from("chamas")
     .select("name")

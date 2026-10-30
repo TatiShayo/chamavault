@@ -78,7 +78,6 @@ export async function GET(
     present: attendanceSet.has(m.id),
   }));
 
-  // Get any votes/resolutions for this meeting (find votes near meeting date)
   const meetingDate = meeting.date as string;
   const { data: votes } = await supabase
     .from("votes")
@@ -106,7 +105,6 @@ export async function GET(
     });
   }
 
-  // Get next meeting date
   const { data: nextMeetings } = await supabase
     .from("meetings")
     .select("date")
@@ -124,7 +122,6 @@ export async function GET(
       })
     : undefined;
 
-  // Get chairperson name
   const { data: chairperson } = await supabase
     .from("chama_members")
     .select("full_name")
