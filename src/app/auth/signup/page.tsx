@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 import { useLang, t } from "@/lib/i18n";
+import { LegalConsentCheckbox } from "@/components/legal/LegalConsentCheckbox";
 
 const signupSchema = z
   .object({
@@ -29,6 +30,7 @@ type SignupForm = z.infer<typeof signupSchema>;
 
 function SignupFormInner() {
   const [error, setError] = useState<string | null>(null);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const router = useRouter();
   const searchParams = useSearchParams();
   const inviteToken = searchParams.get("invite");
@@ -45,6 +47,10 @@ function SignupFormInner() {
 
   const onSubmit = async (data: SignupForm) => {
     setError(null);
+    if (!acceptedTerms) {
+      setError("Please accept the Terms of Service and Privacy Policy to continue.");
+      return;
+    }
     const supabase = createClient();
     const { error } = await supabase.auth.signUp({
       email: data.email,
@@ -52,6 +58,8 @@ function SignupFormInner() {
       options: {
         data: {
           full_name: data.fullName,
+          accepted_terms_version: "2026-10-31",
+          accepted_terms_at: new Date().toISOString(),
         },
       },
     });
@@ -134,6 +142,10 @@ function SignupFormInner() {
             {error && (
               <p className="text-sm text-destructive">{error}</p>
             )}
+            <LegalConsentCheckbox
+              checked={acceptedTerms}
+              onChange={setAcceptedTerms}
+            />
             <Button type="submit" className="w-full" disabled={isSubmitting}>
               {isSubmitting ? t(lang, "auth.creatingAccount") : t(lang, "auth.createAccount")}
             </Button>
